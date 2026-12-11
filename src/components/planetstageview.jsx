@@ -3,6 +3,7 @@ import { LEVELS } from '../data/levels/index.js';
 import { PLANETS, MATRICES } from '../data/planetsandskins.js';
 import { makeSpriteCanvas } from './astronautsprite.jsx';
 import { SoundEngine } from '../utils/soundengine.js';
+import TouchControls from './touchcontrols.jsx';
 
 const HB = 14;            // half hitbox
 const SZ = 76;            // sprite size in canvas px (~2cm on a typical screen)
