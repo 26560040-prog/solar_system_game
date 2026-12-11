@@ -21,8 +21,8 @@ export default function App() {
   useEffect(() => { SoundEngine.setBgmVolume(game.bgmVol); SoundEngine.setSfxVolume(game.sfxVol); }, [game.bgmVol, game.sfxVol]);
   useEffect(() => { if (touched) (game.bgmOn ? SoundEngine.startBgm() : SoundEngine.stopBgm()); }, [touched, game.bgmOn]);
   useEffect(() => {
-    const first = () => setTouched(true);
-    const click = (e) => { if (e.target.closest && e.target.closest('button')) SoundEngine.sfx('click'); };
+    const first = () => { SoundEngine.init(); setTouched(true); };
+    const click = (e) => { if (e.target.closest && e.target.closest('button:not(.pbtn)')) SoundEngine.sfx('click'); };
     window.addEventListener('pointerdown', first, { once: true }); window.addEventListener('keydown', first, { once: true });
     document.addEventListener('pointerdown', click);
     return () => document.removeEventListener('pointerdown', click);
