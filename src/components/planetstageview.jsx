@@ -15,6 +15,7 @@ const ZC = { shade: 'rgba(20,40,110,.55)', recharge: 'rgba(60,220,120,.35)', win
 
 export default function PlanetStageView({ level, skinId, paused, onWin, onExit }) {
   const cvs = useRef(null), pausedRef = useRef(paused), spriteRef = useRef(null), cb = useRef({});
+  const pad = useRef(new Set());
   pausedRef.current = paused; cb.current = { onWin, onExit };
   spriteRef.current = spriteRef.current || makeSpriteCanvas(MATRICES[skinId - 1]);
   useEffect(() => { spriteRef.current = makeSpriteCanvas(MATRICES[skinId - 1]); }, [skinId]);
@@ -32,6 +33,7 @@ export default function PlanetStageView({ level, skinId, paused, onWin, onExit }
     const step = (dt) => {
       S.t += dt; const t = S.t;
       const key = (...k) => k.some((x) => keys.has(x));
+      const key = (...k) => k.some((x) => keys.has(x) || pad.current.has(x));
       let ix = (key('arrowright', 'd') ? 1 : 0) - (key('arrowleft', 'a') ? 1 : 0);
       let iy = (key('arrowdown', 's') ? 1 : 0) - (key('arrowup', 'w') ? 1 : 0);
       S.rev = !!R.reverse && Math.floor(t / R.reverse.period) % 2 === 1;
@@ -179,8 +181,10 @@ export default function PlanetStageView({ level, skinId, paused, onWin, onExit }
   return (
     <div className="stage">
       <button className="btn back" onClick={onExit}>⬅ Map (Esc)</button>
+      <div className="rotate-note">📱 Rotate your phone to landscape for a bigger view</div>
       <canvas ref={cvs} className="stage-canvas" />
       <div className="hint">{LEVELS[level].hint} · Move: Arrows / WASD</div>
+      <TouchControls pad={pad} action={!!(LEVELS[level].rules.fog || LEVELS[level].rules.shield)} />
     </div>
   );
 }
