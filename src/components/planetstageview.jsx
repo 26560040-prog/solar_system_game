@@ -32,7 +32,6 @@ export default function PlanetStageView({ level, skinId, paused, onWin, onExit }
     };
     const step = (dt) => {
       S.t += dt; const t = S.t;
-      const key = (...k) => k.some((x) => keys.has(x));
       const key = (...k) => k.some((x) => keys.has(x) || pad.current.has(x));
       let ix = (key('arrowright', 'd') ? 1 : 0) - (key('arrowleft', 'a') ? 1 : 0);
       let iy = (key('arrowdown', 's') ? 1 : 0) - (key('arrowup', 'w') ? 1 : 0);
