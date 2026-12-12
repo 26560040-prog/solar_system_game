@@ -66,7 +66,7 @@ export default function App() {
             </>
           ) : (
             <>
-              <h2>🎁 New skin unlocked!</h2>
+              <h2>New skin unlocked!</h2>
               <AstronautSprite matrix={MATRICES[reward.id - 1]} scale={5} />
               <p><b>{reward.name}</b><br />{reward.desc}</p>
               <button className="btn big" onClick={() => { patch({ equipped: reward.id }); closeModal(); }}>Equip now</button>
