@@ -62,7 +62,7 @@ export default function App() {
             <>
               <h2>🚀 {PLANETS[modal.id - 1].name} cleared!</h2>
               <p>{modal.id === PLANETS.length ? 'You conquered the whole solar system!' : `Next stop: ${PLANETS[modal.id].name}`}</p>
-              <button className="btn big" onClick={() => (modal.rewardId ? setModal({ ...modal, phase: 'reward' }) : closeModal())}>Press ENTER to continue</button>
+              <button className="btn big" onClick={() => (modal.rewardId ? setModal({ ...modal, phase: 'reward' }) : closeModal())}>Continue ▶ (Enter)</button>
             </>
           ) : (
             <>
